@@ -14,7 +14,7 @@ The complete framework has three main parts:
 
 The framework validates the PWM behavior end to end. The laptop does not simulate PWM. It commands the real CUT firmware, the CUT generates an electrical waveform, the MUX routes that waveform, and the oscilloscope measures it.
 
-![Functional phases of the PWM validation workflow](images/functional_phases.png)
+<img width="425" height="541" alt="functional_phases" src="https://github.com/user-attachments/assets/e0d22200-4a81-4dcf-b9ea-f2432f6b8777" />
 
 ```text
 Laptop test runner
@@ -42,48 +42,7 @@ Laptop PASS/FAIL decision
 
 The project is split into embedded firmware and host-side automation.
 
-![Software architecture of the CUT, MUX, host test software, and oscilloscope](images/Software_Architecture.png)
-
-```mermaid
-flowchart LR
-    subgraph Host["Laptop / Test Host"]
-        PIO["PlatformIO bench"]
-        Runner["bench/runners/common.py"]
-        Scripts["Test scripts"]
-        CutLib["CutPwmController"]
-        MuxLib["MuxController"]
-        ScopeLib["Oscilloscope"]
-        TS["ThingSetShell"]
-    end
-
-    subgraph CUT["Core-CUT"]
-        CutMain["src/main.cpp"]
-        CutControl["cut_pwm_control.h"]
-        CutObjects["spin_data_objects.h"]
-        SpinPWM["SpinAPI / HRTIM PWM HAL"]
-    end
-
-    subgraph MUX["Core-MUX"]
-        MuxMain["src/main.cpp"]
-        MuxControl["mux_control.h"]
-        MuxObjects["spin_data_objects.h"]
-        SpinGPIO["SpinAPI GPIO HAL"]
-    end
-
-    Scope["Rigol oscilloscope"]
-
-    PIO --> Runner --> Scripts
-    Scripts --> CutLib --> TS
-    Scripts --> MuxLib --> TS
-    Scripts --> ScopeLib
-    TS --> CutObjects
-    TS --> MuxObjects
-    CutObjects --> CutControl --> CutMain --> SpinPWM
-    MuxObjects --> MuxControl --> MuxMain --> SpinGPIO
-    SpinPWM --> SpinGPIO --> Scope
-    ScopeLib --> Scope
-    Scope --> Scripts
-```
+<img width="783" height="1163" alt="Software_Architecture" src="https://github.com/user-attachments/assets/69ddd9a4-9b17-44cf-a94a-632381717907" />
 
 ### 2.2 Firmware Architecture: `Core-CUT`
 
@@ -195,7 +154,7 @@ Important files and folders:
 
 Host execution flow:
 
-![Host, CUT, MUX, and oscilloscope sequence diagram](images/sequence_diagram.png)
+<img width="701" height="819" alt="sequence_diagram" src="https://github.com/user-attachments/assets/7e90b8ed-1cf1-4289-a508-70b492dd01fe" />
 
 1. The user starts either a direct Python script or a PlatformIO bench command.
 2. For bench execution, PlatformIO loads `test_custom_runner.py`.
@@ -207,7 +166,7 @@ Host execution flow:
 
 The same host-side relationships can also be viewed at the controller level:
 
-![PWM test script interaction with controllers, boards, and oscilloscope](images/PWM.drawio.png)
+<img width="669" height="781" alt="PWM drawio" src="https://github.com/user-attachments/assets/f9c2f3ca-0d07-4bb1-8994-cf87cc12ee62" />
 
 ## 3. Class Roles
 
